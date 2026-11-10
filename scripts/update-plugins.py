@@ -64,7 +64,8 @@ for name, plugin in pairs(config.plugins) do
     if version == nil and plugin.branch == nil then
       version = config.options.defaults.version
     end
-    local target = {}
+    -- An empty {} would encode as a JSON array; branch-tracking plugins need an object.
+    local target = vim.empty_dict()
     if plugin.pin or plugin.commit or plugin.tag then
       target.fixed = true
     elseif version then
