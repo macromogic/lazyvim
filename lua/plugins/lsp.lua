@@ -23,19 +23,15 @@ return {
             },
           },
         },
-        rust_analyzer = {
-          settings = {
-            ["rust-analyzer"] = {
-              cargo = {
-                allFeatures = true,
-              },
-              procMacro = {
-                enable = true,
-              },
-            },
-          },
-        },
       },
     },
+  },
+  {
+    -- The clangd and rust extras both add codelldb; installing it twice
+    -- trips mason's "Package is already installing." assertion.
+    "mason-org/mason.nvim",
+    opts = function(_, opts)
+      opts.ensure_installed = LazyVim.dedup(opts.ensure_installed or {})
+    end,
   },
 }
